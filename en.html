@@ -264,10 +264,27 @@
     <p class="section__intro">
       A selection of academic, lab, and personal projects spanning cloud infrastructure,
       CI/CD, containers, and Linux systems.
-      <span class="section__intro-note">Project images are placeholders; real screenshots and diagrams coming soon.</span>
     </p>
 
     <div class="projects">
+
+      <article class="project">
+        <div class="project__media"><img src="landing_zone.svg" alt="Azure landing zone overview" class="project__media--full"></div>
+        <div class="project__body">
+          <p class="project__meta">2026 · Personal Project · <a href="https://github.com/bach47-lab/azure-landing-zone" target="_blank" rel="noopener">azure-landing-zone</a> · <a href="https://github.com/bach47-lab/azure-landing-zone-mini" target="_blank" rel="noopener">azure-landing-zone-mini</a></p>
+          <h3>Azure Landing Zone as Code</h3>
+          <p class="project__intro">The platform foundation that exists before any application is deployed, built for a single Azure for Students subscription with Terraform, and designed a second time in Bicep.</p>
+          <div class="project__groups">
+<div class="project__group"><h4>Terraform (deployed)</h4><ul><li>10 management groups, Azure Policy in audit mode, hub-and-spoke network, monthly budget</li><li>Passwordless pipeline: read-only plan on pull requests, apply only after manual approval</li><li>Design decisions recorded as ADRs</li></ul></div>
+<div class="project__group"><h4>Bicep variant (code)</h4><ul><li>Azure Firewall with forced egress through a user-defined route</li><li>Custom policies, RBAC for Entra groups, policy test and teardown scripts</li><li>Pull request checks: lint, Checkov, Gitleaks, what-if</li></ul></div>
+<div class="project__group"><h4>Trade-off</h4><ul><li>No firewall in the Terraform version, to stay within student credit</li></ul></div>
+<div class="project__group"><h4>Next</h4><ul><li>Short-lived workload demo (Lakeside Mutual): written, not yet deployed</li></ul></div>
+          </div>
+          <div class="project__tags"><span>Terraform</span><span>Bicep</span><span>Azure Policy</span><span>GitHub Actions</span><span>OIDC</span></div>
+        </div>
+      </article>
+
+      
 
       <article class="project">
         <div class="project__body">
