@@ -1019,3 +1019,14 @@ button:focus-visible{
   .lang-switch{ margin-left: auto; }
   .cform{ padding: 1.25rem; }
 }
+
+/* Wider top bar, no line breaks */
+.nav__inner{ max-width: 1360px; gap: 1.25rem; }
+.nav__links{ gap: 1.5rem; }
+.nav__links a, .nav__cta, .lang-switch{ white-space: nowrap; }
+
+@media (min-width: 861px) and (max-width: 1240px){
+  .nav__inner{ flex-wrap: wrap; height: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .nav__brand{ margin-right: auto; }
+  .nav__links{ order: 5; width: 100%; justify-content: center; }
+}
