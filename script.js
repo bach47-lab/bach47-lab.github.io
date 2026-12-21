@@ -145,3 +145,77 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     animate();
   }
 })();
+
+// =========================================================
+// Contact form (sends via FormSubmit.co to the owner's inbox)
+// =========================================================
+(() => {
+  const form = document.getElementById('contactForm') || document.getElementById('contact-form');
+  if (!form) return;
+
+  const lang = document.documentElement.lang === 'de' ? 'de' : 'en';
+  const text = {
+    de: {
+      sending: 'Wird gesendet …',
+      ok: 'Vielen Dank! Ihre Nachricht wurde gesendet. Ich melde mich bald bei Ihnen.',
+      invalid: 'Bitte füllen Sie alle Felder korrekt aus.',
+      error: 'Senden fehlgeschlagen. Bitte schreiben Sie direkt an bechirsayadi01@gmail.com.'
+    },
+    en: {
+      sending: 'Sending …',
+      ok: 'Thank you! Your message has been sent. I will get back to you soon.',
+      invalid: 'Please fill in all fields correctly.',
+      error: 'Sending failed. Please email me directly at bechirsayadi01@gmail.com.'
+    }
+  }[lang];
+
+  const status = form.querySelector('.cform__status');
+  const button = form.querySelector('button[type="submit"]');
+  const setStatus = (msg, cls) => {
+    status.textContent = msg;
+    status.className = 'cform__status' + (cls ? ' ' + cls : '');
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      setStatus(text.invalid, 'is-error');
+      return;
+    }
+
+    const data = new FormData(form);
+    if (data.get('_honey')) return; // spam bot
+
+    button.disabled = true;
+    setStatus(text.sending);
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/bechirsayadi01@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: data.get('email'),
+          _replyto: data.get('email'),
+          message: data.get('message'),
+          _subject: '[CV-Website] ' + data.get('subject'),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const result = await res.json();
+      if (res.ok && (result.success === true || result.success === 'true')) {
+        setStatus(text.ok, 'is-ok');
+        form.reset();
+      } else {
+        throw new Error((result && result.message) || 'send failed');
+      }
+    } catch (err) {
+      console.error('Contact form error:', err);
+      setStatus(text.error, 'is-error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
