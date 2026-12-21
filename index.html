@@ -107,8 +107,8 @@
       <p>
         Ich bin <strong>Informatiker (B.Sc., TU Dresden)</strong> und spezialisiere mich auf Cloud Engineering mit starkem Fokus auf
         <strong>Microsoft Azure</strong> und DevOps-Automatisierung – gestützt auf ein solides Fundament in Betriebssystemen,
-        Netzwerken und Software Engineering sowie einen Security-Hintergrund, der prägt, wie ich baue.
-      </p>
+        Netzwerken und Software Engineering sowie einen Security-Hintergrund, der prägt, wie ich baue. Ab April 2027 plane ich ein Masterstudium.
+        </p>
       <p>
         Ich habe praktische Erfahrung im Deployment containerisierter Dienste, Kubernetes-Workloads und
         IoT-Edge-/Digital-Twin-Architekturen auf Linux-Infrastruktur. Meine Bachelorarbeit
@@ -264,10 +264,27 @@
   <p class="section__intro">
     Eine Auswahl aus Studien-, Labor- und privaten Projekten rund um Cloud-Infrastruktur,
     CI/CD, Container und Linux-Systeme.
-    <span class="section__intro-note">Projektbilder sind Platzhalter; echte Screenshots und Diagramme folgen in Kürze.</span>
   </p>
 
   <div class="projects">
+
+      <article class="project">
+        <div class="project__media"><img src="landing_zone.svg" alt="Übersicht der Azure Landing Zone" class="project__media--full"></div>
+        <div class="project__body">
+          <p class="project__meta">2026 · Privatprojekt · <a href="https://github.com/bach47-lab/azure-landing-zone" target="_blank" rel="noopener">azure-landing-zone</a> · <a href="https://github.com/bach47-lab/azure-landing-zone-mini" target="_blank" rel="noopener">azure-landing-zone-mini</a></p>
+          <h3>Azure Landing Zone als Code</h3>
+          <p class="project__intro">Das Plattform-Fundament, das vor jeder Anwendung steht: mit Terraform für ein einzelnes Azure-for-Students-Abonnement gebaut und ein zweites Mal in Bicep entworfen.</p>
+          <div class="project__groups">
+<div class="project__group"><h4>Terraform (deployt)</h4><ul><li>10 Management Groups, Azure Policy im Audit-Modus, Hub-and-Spoke-Netzwerk, Monatsbudget</li><li>Passwortlose Pipeline: schreibgeschützter Plan im Pull Request, Apply nur nach manueller Freigabe</li><li>Architekturentscheidungen als ADRs dokumentiert</li></ul></div>
+<div class="project__group"><h4>Bicep-Variante (Code)</h4><ul><li>Azure Firewall mit erzwungenem Egress über User-Defined Route</li><li>Eigene Policies, RBAC für Entra-Gruppen, Skripte für Policy-Tests und Teardown</li><li>Pull-Request-Checks: Lint, Checkov, Gitleaks, What-if</li></ul></div>
+<div class="project__group"><h4>Abwägung</h4><ul><li>Keine Firewall in der Terraform-Version, um im Studentenguthaben zu bleiben</li></ul></div>
+<div class="project__group"><h4>Nächster Schritt</h4><ul><li>Kurzlebige Workload-Demo (Lakeside Mutual): geschrieben, noch nicht deployt</li></ul></div>
+          </div>
+          <div class="project__tags"><span>Terraform</span><span>Bicep</span><span>Azure Policy</span><span>GitHub Actions</span><span>OIDC</span></div>
+        </div>
+      </article>
+
+      
 
     <article class="project">
       <div class="project__body">
