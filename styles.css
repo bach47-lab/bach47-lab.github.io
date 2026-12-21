@@ -935,3 +935,87 @@ button:focus-visible{
   width: 100%;
   max-width: none;
 }
+
+/* =========================================================
+   Language switch + contact form
+   ========================================================= */
+.lang-switch{
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+.lang-switch a{ color: var(--text-dim); padding: 0.2rem 0.15rem; transition: color 0.15s ease; }
+.lang-switch a:hover{ color: var(--text); }
+.lang-switch a.is-current{ color: var(--accent); font-weight: 600; }
+
+.nav__cta--solid{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0e14;
+  font-weight: 600;
+}
+.nav__cta--solid:hover{ background: var(--accent); filter: brightness(1.1); }
+
+.cform{
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: grid;
+  gap: 1.25rem;
+  scroll-margin-top: 5rem;
+}
+.cform__title{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.cform__field{ display: grid; gap: 0.45rem; }
+.cform__field span{
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+.cform__field input,
+.cform__field textarea{
+  width: 100%;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.8rem 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cform__field textarea{ resize: vertical; min-height: 9rem; }
+.cform__field input:focus,
+.cform__field textarea:focus{
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.cform__honey{
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cform__btn{ justify-self: start; border: none; cursor: pointer; }
+.cform__btn:disabled{ opacity: 0.6; cursor: wait; transform: none; }
+.cform__status{ margin: 0; min-height: 1.4em; font-size: 0.92rem; color: var(--text-dim); }
+.cform__status.is-ok{ color: #37d67a; }
+.cform__status.is-error{ color: #ff7b72; }
+
+@media (max-width: 760px){
+  .lang-switch{ margin-left: auto; }
+  .cform{ padding: 1.25rem; }
+}

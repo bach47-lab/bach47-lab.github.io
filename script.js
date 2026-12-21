@@ -192,7 +192,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     setStatus(text.sending);
 
     try {
-      const res = await fetch('https://formsubmit.co/ajax/bechirsayadi01@gmail.com', {
+      const res = await fetch('https://formsubmit.co/ajax/c95a1198eb625f1573d5ee08235b4b40', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
