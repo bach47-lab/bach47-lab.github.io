@@ -298,53 +298,14 @@
       
 
     <article class="project">
-      <div class="project__body">
-        <p class="project__meta">2024 · Privatprojekt · <a href="https://github.com/bach47-lab/cloud-native-pipeline" target="_blank" rel="noopener">github.com/bach47-lab/cloud-native-pipeline</a></p>
-        <h3>Cloud-Native Deployment Pipeline</h3>
-
-        <p class="project__intro">
-          Eine produktionsnahe REST-API (Java 21, Spring Boot 3), gebaut, um den gesamten Weg vom Code zu einem
-          überwachten, laufenden Dienst zu üben: containerisiert, auf Kubernetes deployt, in CI/CD eingebunden und
-          mit einem echten Metrik-Stack beobachtet, statt nur als nackter Container zu laufen.
-        </p>
-
-        <div class="project__groups">
-          <div class="project__group">
-            <h4>Containerisierung &amp; Orchestrierung</h4>
-            <ul>
-              <li>Den Spring-Boot-Dienst mit Docker containerisiert und auf einem Kubernetes-Cluster (2 Replikate) deployt, lokal mit Minikube getestet</li>
-              <li>Kubernetes-Manifeste für Deployment, Service und Health Checks geschrieben</li>
-            </ul>
-          </div>
-
-          <div class="project__group">
-            <h4>CI/CD</h4>
-            <ul>
-              <li>GitHub-Actions-Pipeline gebaut, die Docker-Build und Deployment durchgängig abdeckt</li>
-            </ul>
-          </div>
-
-          <div class="project__group">
-            <h4>Monitoring</h4>
-            <ul>
-              <li>Health- und Metrik-Endpunkte über Spring Actuator bereitgestellt und von Prometheus abgefragt</li>
-              <li>Grafana-Dashboards für Echtzeit-Überwachung von Ressourcen und Latenz konfiguriert</li>
-            </ul>
-          </div>
-
-          <div class="project__group">
-            <h4>AWS-Provisionierung</h4>
-            <ul>
-              <li>Separat Terraform-Skripte geschrieben, um AWS-EC2- und RDS-Infrastruktur für das Cloud-Deployment desselben Dienstes bereitzustellen</li>
-            </ul>
-          </div>
+        <div class="project__body">
+          <p class="project__meta">Privatprojekt · <a href="https://github.com/bach47-lab/monitoring-stack-devops" target="_blank" rel="noopener">github.com/bach47-lab/monitoring-stack-devops</a></p>
+          <h3>Monitoring-Stack mit Docker Compose und Ansible</h3>
+          <p class="project__intro">Eine kleine Flask-App hinter Nginx, überwacht mit Prometheus und Grafana.</p>
+          <div class="project__groups"><div class="project__group"><ul><li>Prometheus fragt die App ab und hat eine Alert-Regel für Ausfälle; das Grafana-Dashboard wird aus Code erzeugt</li><li>GitHub Actions startet den gesamten Stack und prüft App, Scrape-Target und Dashboard</li><li>Ansible-Playbook für das Deployment auf einen Fedora-Server (Syntaxprüfung in der CI)</li></ul></div></div>
+          <div class="project__tags"><span>Docker Compose</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Ansible</span><span>GitHub Actions</span></div>
         </div>
-
-        <div class="project__tags">
-          <span>Java / Spring Boot</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Prometheus / Grafana</span><span>Terraform</span><span>AWS</span>
-        </div>
-      </div>
-    </article>
+      </article>
 
     <article class="project">
       <div class="project__media">
@@ -637,14 +598,14 @@
     <div class="skills__group">
       <h3>Container &amp; Orchestrierung</h3>
       <ul class="pills">
-        <li>Docker</li><li>Docker Compose</li><li>Kubernetes (AKS, K3s)</li><li>Helm</li><li>Kustomize</li><li>Container Registries</li>
+        <li>Docker</li><li>Docker Compose</li><li>Kubernetes (AKS, K3s)</li><li>Helm</li><li>Container Registries</li>
       </ul>
     </div>
 
     <div class="skills__group">
       <h3>CI/CD &amp; Observability</h3>
       <ul class="pills">
-        <li>GitHub Actions</li><li>Azure DevOps Pipelines</li><li>GitLab CI</li><li>ArgoCD (GitOps)</li><li>Jenkins (lerne gerade)</li><li>pytest in Pipelines</li><li>Prometheus</li><li>Grafana</li><li>Alertmanager</li><li>Azure Monitor</li>
+        <li>GitHub Actions</li><li>Azure DevOps Pipelines</li><li>pytest in Pipelines</li><li>Prometheus</li><li>Grafana</li><li>Azure Monitor</li>
       </ul>
     </div>
     <div class="skills__group">
