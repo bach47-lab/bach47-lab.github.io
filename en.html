@@ -298,11 +298,12 @@
       
 
       <article class="project">
+        <div class="project__media"><img src="monitoring_architecture.svg" alt="Architecture of the monitoring stack" class="project__media--full"></div>
         <div class="project__body">
           <p class="project__meta">Personal Project · <a href="https://github.com/bach47-lab/monitoring-stack-devops" target="_blank" rel="noopener">github.com/bach47-lab/monitoring-stack-devops</a></p>
           <h3>Monitoring Stack with Docker Compose and Ansible</h3>
           <p class="project__intro">A small Flask app behind Nginx, watched by Prometheus and Grafana.</p>
-          <div class="project__groups"><div class="project__group"><ul><li>Prometheus scrapes the app and has an alert rule for downtime; the Grafana dashboard is provisioned from code</li><li>GitHub Actions starts the whole stack and checks the app, the scrape target and the dashboard</li><li>Ansible playbook for deployment to a Fedora server (syntax-checked in CI)</li></ul></div></div>
+          <div class="project__groups"><div class="project__group"><h4>Monitoring</h4><ul><li>Prometheus collects the app metrics and has an alert rule for downtime</li><li>Grafana data source and dashboard are provisioned from code</li></ul></div><div class="project__group"><h4>Quality and security</h4><ul><li>GitHub Actions runs pytest, checks the Prometheus rules and starts the whole stack</li><li>Pinned image versions, no default password, metrics not exposed through Nginx</li></ul></div></div>
           <div class="project__tags"><span>Docker Compose</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Ansible</span><span>GitHub Actions</span></div>
         </div>
       </article>
