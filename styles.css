@@ -1030,3 +1030,7 @@ button:focus-visible{
   .nav__brand{ margin-right: auto; }
   .nav__links{ order: 5; width: 100%; justify-content: center; }
 }
+
+/* Full-width project images keep their own proportions */
+.project__media img.project__media--full{ position: static; height: auto; }
+.project__media:has(.project__media--full){ min-height: 0; aspect-ratio: auto; }
