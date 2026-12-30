@@ -219,3 +219,11 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     }
   });
 })();
+
+;(() => {
+  const track = event => navigator.sendBeacon("https://visit-notify.bechir-sayadi.workers.dev",
+    JSON.stringify({ event, page: location.pathname }));
+  track("Visit");
+  document.querySelectorAll('a[href$="Bechir_Sayadi_CV.pdf"]')
+    .forEach(a => a.addEventListener("click", () => track("CV download")));
+})();
